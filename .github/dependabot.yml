@@ -9,17 +9,23 @@ updates:
    labels:
     - dependencies
     - python
-   ignore:
-    - dependency-name: Django
-      versions:
-       - "<5.0"
    cooldown:
-    default-days: 7
+    default-days: 15
  - package-ecosystem: docker
    directory: "/app"
    schedule:
     interval: weekly
    labels:
     - dependencies
+    - docker
    cooldown:
-    default-days: 7
+    default-days: 60
+ - package-ecosystem: "docker-compose"
+   directory: "/"
+   schedule:
+    interval: "weekly"
+   labels:
+    - dependencies
+    - docker
+   cooldown:
+    default-days: 60
